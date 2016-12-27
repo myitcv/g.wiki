@@ -4,7 +4,7 @@
 * *A generator* - a Go program that is capable of being run as a `go generate` directive command (i.e. understands the [environment in which `go generate` directives are called](https://golang.org/cmd/go/#hdr-Generate_Go_files_by_processing_source))
 * A generator is either a *typed generator* or an *untyped generator*. Typed generators require type checking of the source Go code; untyped generators do not require any form of type checking (typically relying on analysis of [syntax trees](https://godoc.org/go/ast) alone)
 
-### Generated files and CI
+### Regenerate files as part of CI
 
 Whilst all generated files should be committed to your version control system (VCS), you should also have something approximating the following sequence as part of your CI build:
 
@@ -18,6 +18,9 @@ Whether you are a human inspecting code, or a machine doing something with "all 
 
 If some further identification is needed by filename, a suffix approach can be followed. Indeed I would like to have seen the [Protocol Buffers](https://developers.google.com/protocol-buffers/) team follow this approach, resulting in files called `gen_*.pb.go`
 
-### Make sure your generated output is idempotent
+### Make sure your generators are idempotent
 
-For 
+A non-idempotent generator will generally be caught by regenerating files as part of your CI (see above). The checklist generally involves:
+
+* not including anything date/time related in the output
+* when generating output based on unordered collection structures (like maps), iterate through a total ordering of, for example, the keys to ensure the output order is consistent
