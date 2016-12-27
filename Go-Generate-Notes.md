@@ -3,6 +3,7 @@
 * *[`go generate`](https://blog.golang.org/generate)* - a Go command that helps facilitate the generation of Go code from Go code
 * *A generator* - a Go program that is capable of being run as a `go generate` directive command (i.e. understands the [environment in which `go generate` directives are called](https://golang.org/cmd/go/#hdr-Generate_Go_files_by_processing_source))
 * A generator is either a *typed generator* or an *untyped generator*. Typed generators require type checking of the source Go code; untyped generators do not require any form of type checking (typically relying on analysis of [syntax trees](https://godoc.org/go/ast) alone)
+* A file that contains a `go generate` directive is referred to as a _source file_ in the generation process
 
 ### Regenerate files as part of CI
 
@@ -24,3 +25,7 @@ A non-idempotent generator will generally be caught by regenerating files as par
 
 * not including anything date/time related in the output
 * when generating output based on unordered collection structures (like maps), iterate through a total ordering of, for example, the keys to ensure the output order is consistent
+
+### Generate code from generated output
+
+It is entirely legitimate to generate code that itself becomes a source for a further code generation iteration. Use something like [`gg`](https://github.com/myitcv/gg) to automate the chaining and iteration towards a fixed point
