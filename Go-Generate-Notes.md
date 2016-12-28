@@ -1,3 +1,9 @@
+### Where does `go generate` fit into the 
+
+`go generate` is best explained in the [introductory blog article](https://blog.golang.org/generate), but here is a diagram that gives a visual overview of where `go generate` is used in the development process, along with the other `go` commands:
+
+
+
 ### Glossary
 
 * **[`go generate`](https://blog.golang.org/generate)** - a Go command that helps facilitate the generation of Go code from Go code
