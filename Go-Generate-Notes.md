@@ -35,6 +35,6 @@ A non-idempotent generator will generally be caught by regenerating files as par
 * not including anything date/time related in the output
 * when generating output based on unordered collection structures (like maps), iterate through a total ordering of, for example, the keys to ensure the output order is consistent
 
-### Generate code from generated output
+### Tip: Generate code from generated output
 
 It is entirely legitimate to generate code that itself becomes a source for a further code generation iteration. Use something like [`gg`](https://github.com/myitcv/gg) to automate the chaining and iteration towards a fixed point
