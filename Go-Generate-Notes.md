@@ -2,7 +2,7 @@
 
 `go generate` is best explained in the [introductory blog article](https://blog.golang.org/generate), but here is a diagram that gives a visual overview of where `go generate` is used in the development process, along with the other `go` commands:
 
-
+![](https://s3-eu-west-1.amazonaws.com/github.com-myitcv-g/images/go_generate_overview.png)
 
 ### Glossary
 
