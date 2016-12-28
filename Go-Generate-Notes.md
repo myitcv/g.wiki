@@ -1,4 +1,4 @@
-### Where does `go generate` fit into the 
+### Where does `go generate` fit into things? 
 
 `go generate` is best explained in the [introductory blog article](https://blog.golang.org/generate), but here is a diagram that gives a visual overview of where `go generate` is used in the development process, along with the other `go` commands:
 
