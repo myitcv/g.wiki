@@ -12,7 +12,7 @@
 * A generator is either a **typed generator** or an **untyped generator**. Typed generators require type checking of the source file or package; untyped generators do not require any form of type checking (typically relying on analysis of [syntax trees](https://godoc.org/go/ast) alone)
 
 
-### Regenerate files as part of CI
+### Tip: Regenerate files as part of CI
 
 Whilst all generated files should be committed to your version control system (VCS), you should also have something approximating the following sequence as part of your CI build:
 
@@ -20,7 +20,7 @@ Whilst all generated files should be committed to your version control system (V
 * regenerate
 * verify that your commit is "clean" (i.e. the state of the repository matches that of the commit; in git terms, `git status --porcelain` returns nothing) 
 
-### Have a consistent naming strategy for generated files
+### Tip: Use a consistent naming strategy for generated files
 
 Whether you are a human inspecting code, or a machine doing something with "all generated files", we need a way of quickly identifying generated files vs non-generated. Filenames are the most convenient means of so doing. Perhaps something like `gen_*`?
 
@@ -28,7 +28,7 @@ If some further identification is needed by filename, a suffix approach can be f
 
 Having a consistent naming strategy also makes it easier to identify files to ignore from checks like `go lint`
 
-### Make sure your generators are idempotent
+### Tip: Make sure your generators are idempotent
 
 A non-idempotent generator will generally be caught by regenerating files as part of your CI (see above). The checklist generally involves:
 
