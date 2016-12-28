@@ -1,1 +1,1 @@
-Welcome to the g wiki!
+* [`go generate` Notes](Go-Generate-Notes) - notes and tips on using `go generate`
