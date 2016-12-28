@@ -7,9 +7,10 @@
 ### Glossary
 
 * **[`go generate`](https://blog.golang.org/generate)** - a Go command that helps facilitate the generation of Go code from Go code
-* A **generator** - a Go program that is capable of being run as a `go generate` directive command (i.e. understands the [environment in which `go generate` directives are called](https://golang.org/cmd/go/#hdr-Generate_Go_files_by_processing_source))
-* A generator is either a **typed generator** or an **untyped generator**. Typed generators require type checking of the source Go code; untyped generators do not require any form of type checking (typically relying on analysis of [syntax trees](https://godoc.org/go/ast) alone)
 * A file that contains a `go generate` directive is referred to as a **source file** in the generation process. A generator may need to analyse the package to which the source file belongs; this is referred to as the **source package** in the generation progress
+* A **generator** - a Go program that is capable of being run as a `go generate` directive command (i.e. understands the [environment in which `go generate` directives are called](https://golang.org/cmd/go/#hdr-Generate_Go_files_by_processing_source))
+* A generator is either a **typed generator** or an **untyped generator**. Typed generators require type checking of the source file or package; untyped generators do not require any form of type checking (typically relying on analysis of [syntax trees](https://godoc.org/go/ast) alone)
+
 
 ### Regenerate files as part of CI
 
