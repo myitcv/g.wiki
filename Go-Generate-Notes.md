@@ -19,6 +19,8 @@ Whether you are a human inspecting code, or a machine doing something with "all 
 
 If some further identification is needed by filename, a suffix approach can be followed. For example the [Protocol Buffers](https://developers.google.com/protocol-buffers/) output files named `*.pb.go`. In an ideal world, following the suggestion of a `gen_*` prefix, they would instead of have output files called `gen_*.pb.go` - the prefix tells us the file is generated, the extension supplement tells us (by loose convention) that it's a `pb` (ProtoBuf) file.
 
+Having a consistent naming strategy also makes it easier to identify files to ignore from checks like `go lint`
+
 ### Make sure your generators are idempotent
 
 A non-idempotent generator will generally be caught by regenerating files as part of your CI (see above). The checklist generally involves:
