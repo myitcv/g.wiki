@@ -22,7 +22,7 @@ Whilst all generated files should be committed to your version control system (V
 
 ### Tip: Use a consistent naming strategy for generated files
 
-Whether you are a human inspecting code, or a machine doing something with "all generated files", we need a way of quickly identifying generated files vs non-generated. Filenames are the most convenient means of so doing. So all generated files should start with a well-defined prefix: `gen_*`. 
+Whether you are a human inspecting code, or a machine doing something with "all generated files", we need a way of quickly identifying generated files vs non-generated. Filenames are the most convenient means of so doing. So all generated files should start with a well-defined, common prefix: `gen_*`. 
 
 It should also be possible to tell from the filename which generator/other created the generated file; we use a suffix approach for this. For example the [Protocol Buffers](https://developers.google.com/protocol-buffers/) output files named `*.pb.go`. So in an ideal world, following the suggestion of a `gen_*` prefix, Protocol Buffers-generated files would instead of have output files called `gen_*.pb.go` - the prefix tells us the file is generated, the extension supplement tells us (by loose convention) that it's a `pb` (ProtoBuf) file. Similarly, for [`sortGen`](https://github.com/myitcv/sorter/tree/master/cmd/sortGen), generated files are of the format `gen_*.sortGen.go`
 
@@ -39,4 +39,8 @@ A non-idempotent generator will generally be caught by regenerating files as par
 
 It is entirely legitimate to generate code that itself becomes a source for a further code generation iteration. Use something like [`gg`](https://github.com/myitcv/gg) to automate the chaining and iteration towards a fixed point. 
 
-Equally, it is entirely possible to use generators in the construction of other generators. The only constraint here is that the dependency graph is not (currently) calculated automatically by `gg`.
+Equally, it is entirely possible to use generators in the construction of other generators. The only constraint here is that the dependency graph is not (currently) calculated automatically by `gg`.'
+
+### Tip: Use a common logging verbosity flag
+
+All generators should ideally be able to understand a well-defined, common log verbosity flag: we suggest `-gglog` (`go generate` log). Values range over
