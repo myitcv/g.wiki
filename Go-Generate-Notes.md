@@ -1,0 +1,1 @@
+This page has moved [here](https://github.com/myitcv/gogenerate/wiki/Go-Generate-Notes)
