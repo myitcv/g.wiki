@@ -1,1 +1,1 @@
-* [`go generate` Notes](Go-Generate-Notes) - notes and tips on using `go generate`
+* [`go generate` Notes](https://github.com/myitcv/gogenerate/wiki/Go-Generate-Notes) - notes and tips on using `go generate`
