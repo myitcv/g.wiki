@@ -1,5 +1,6 @@
 ### Motivation
 
+* Many vetters etc (including `gocode`) require type information. We could use [`go/loader`](https://godoc.org/golang.org/x/tools/go/loader) but this is slower compared to package assembly files... and it would mean every such tool needs to do this analysis (unless all tools are rewritten as libraries sharing the same analysis, also possible, basically what `honnef` is doing)
 * ~~`go install` is all or nothing. That is to say, if there are any errors during the install of the effective package specification, there will not be any changes to `GOPATH` `lib/**/*` or `bin/**/*` directories~~
 + `go install` cannot directly be told to install test dependencies
 + `go/build.Import` does not compute stale
